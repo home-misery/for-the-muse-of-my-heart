@@ -324,6 +324,17 @@
       text-wrap: pretty;
     }
     .letter-body p:not(:first-child) { opacity: .98; }
+    .opening-note {
+      position: relative;
+      padding: 2px 0 2px 17px;
+      border-left: 1px solid rgba(190, 151, 165, .48);
+      color: #655a61 !important;
+    }
+    .opening-separator {
+      margin: 27px 0 33px;
+      color: #b9a2ac;
+      font-size: .92rem;
+    }
     .letter-body p:first-child::first-letter {
       float: left;
       padding: .04em .12em 0 0;
@@ -605,15 +616,21 @@
           <p class="letter-top">✧　୨୧　для наймилішої　୨୧　✧</p>
           <span class="date-note" aria-hidden="true">01<br>СІЧ<br>27</span>
         </div>
-        <h2>З НОВИМ РОКОМ,<br>СОНЕЧКО <span>ꕤ ୨୧ ❀ ୨୧ ꕤ</span></h2>
+        <h2>З НОВИМ РОКОМ,<br>СОНЕЧКО МАЙО <span>ꕤ ୨୧ ❀ ୨୧ ꕤ</span></h2>
         <p class="letter-subtitle">маленький лист тільки для тебе <span>(˶ᵔ ᵕ ᵔ˶)</span></p>
 
         <div class="letter-body">
+          <p class="opening-note">В общєм я не знав як правильно виразити для тебе свої емоції, тому вирішив написати цей сайтік (який к слову, дуже сильно вийобувався коли я його заливав на хостінг). Етат новий годік буде першим у наших відносинах, і я дуже хочу присвятити його саме тобі, а тепер по традиції, серйозна частинка</p>
+
+          <div class="separator separator-soft opening-separator" aria-hidden="true">୨୧　✧　୨୧</div>
+
           <p>Знаєш, напевно, за цілий рік відбувається безліч подій, з'являються нові люди, змінюються плани, трапляються різні моменти — хороші й не дуже. Але серед усього цього є дещо, за що я особливо вдячний цьому року. І це ти.</p>
 
           <p>Я навіть не знаю, як правильно описати те, наскільки сильно ти змінила мої звичайні дні. Поруч із тобою моє життя ніби наповнилося новими барвами й сенсом. Я дійсно почав краще розуміти, заради чого хочу рухатися вперед, до чогось прямувати, будувати плани й знаходити сили навіть тоді, коли день видався просто жахливєйшим.</p>
 
           <p>Часом навіть найменше сообщєніє чи просто слово від тебе може підняти настрій на цілий день, а проста думка про тебе здатна зробити його набагато кращим. Іноді я можу просто сидіти, займатися якоюсь фігньою, а потім згадати щось пов'язане з тобою - і мені одразу стає набагато краще. Мені дуже подобаються ці маленькі моменти, навіть якщо вони здаються зовсім звичайними.</p>
+
+          <p>Інколи, мені стає трішки сумно. що ми не бачимось наживо, але мене вже це не особо хвилює, бо навіть онлайн мені стає дуже приємно коли ми розмовляємо і я уявляю як це було б в реальному житті</p>
 
           <div class="memo-card" aria-label="Маленька примітка">
             <span class="memo-label">маленька примітка на полях</span>
@@ -712,10 +729,21 @@
         window.gsap.fromTo('.letter h2', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.1, delay: .12, ease: 'power3.out' });
       }
 
-      // Дуже легкий святковий спалах. Якщо CDN недоступний, сайт просто пропускає ефект.
+      // Кілька м'яких хвиль конфеті після відкриття листа.
+      // Якщо CDN недоступний, сайт просто пропускає ефект.
       if (window.confetti) {
-        const colors = ['#d9bac5', '#b995a3', '#e8d8bd', '#f3e9e9'];
-        window.confetti({ particleCount: 38, spread: 52, startVelocity: 20, gravity: .72, scalar: .72, origin: { y: .55 }, colors, ticks: 150, disableForReducedMotion: true });
+        const colors = ['#d9bac5', '#b995a3', '#e8d8bd', '#f3e9e9', '#c9bfd6'];
+        const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        if (!reducedMotion) {
+          window.confetti({ particleCount: 68, spread: 62, startVelocity: 24, gravity: .78, scalar: .76, origin: { x: .5, y: .58 }, colors, ticks: 190 });
+          window.setTimeout(() => {
+            window.confetti({ particleCount: 34, angle: 58, spread: 48, startVelocity: 21, gravity: .82, scalar: .72, origin: { x: .08, y: .68 }, colors, ticks: 175 });
+            window.confetti({ particleCount: 34, angle: 122, spread: 48, startVelocity: 21, gravity: .82, scalar: .72, origin: { x: .92, y: .68 }, colors, ticks: 175 });
+          }, 260);
+          window.setTimeout(() => {
+            window.confetti({ particleCount: 28, spread: 78, startVelocity: 18, gravity: .9, scalar: .68, origin: { x: .5, y: .42 }, colors, ticks: 160 });
+          }, 760);
+        }
       }
       updateReadingProgress();
     }
